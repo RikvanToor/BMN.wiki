@@ -45,3 +45,6 @@ waarbij geen losse class expliciet gemaakt hoeft te worden, maar in plaats daarv
 # Immutables
 Voor React is het gunstig om [Immutable-js](https://facebook.github.io/immutable-js/) objecten te gebruiken. Deze zorgen ervoor dat je React component als `PureComponent` kunt definiëren, wat weer beter is voor performance. Bij voorkeur gebruiken we Immutables in de `Stores`. 
 
+# Mogelijkheden
+* We zouden de `ReduceStore` van Flux kunnen gebruiken, wat nog meer functioneel achtig is dan de huidge `Store` voor bijvoorbeeld de `UserStore`.
+* Het is misschien handig om ook models aan de client kant te hebben die (ongeveer) parallel lopen met die op de server. Maakt de conversie naar UI models wat gestructureerder.
