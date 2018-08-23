@@ -8,8 +8,8 @@ De interactie van React met de API verloopt als volgt
 6. Het React element dat onder de container hangt wordt geupdate.
 
 ### `Container` object
-De Flux `Container` object kunnen worden gedefinieerd als
-`
+Het Flux `Container` object kan worden gedefinieerd als (voorbeeld is Login hier)
+```jsx
 class LoginContainer extends Component {
     static getStores() { 
         return [UserStore]; 
@@ -25,7 +25,22 @@ class LoginContainer extends Component {
         );
     }
 }
-`
+```
+waarbij de methods `getStores()` en `calculateState` verplicht zijn. Dit gebeurt per onderdeel van de UI die een specifieke informatievraag heeft.
+
+Alternatief is
+```jsx
+Container.createFunctional(
+    (state)=>(<LoginPage isLoggedIn={state.isLoggedIn}/>), //View function
+    
+    ()=>[UserStore], //Required stores
+    
+    (prevState)=>{ //Determine the state needed
+        return {isLoggedIn: isLoggedIn: UserStore.user.isLoggedIn};
+    }
+);
+```
+waarbij geen losse class expliciet gemaakt hoeft te worden
 
 # Immutables
 Voor React is het gunstig om [Immutable-js](https://facebook.github.io/immutable-js/) objecten te gebruiken. Deze zorgen ervoor dat je React component als `PureComponent` kunt definiëren, wat weer beter is voor performance. Bij voorkeur gebruiken we Immutables in de `Stores`. 
