@@ -5,4 +5,28 @@ De interactie van React met de API verloopt als volgt
 3. Als de request succesvol was, dan resolvet de `Promise` met de JSON geparste waarde van de response.
 4. Deze data wordt weer gebruikt om een nieuwe actie te versturen die de `Store` update met deze data.
 5. Een special [Flux](https://facebook.github.io/flux/docs/overview.html#content) container ziet dat de `Store` is veranderd en wijzigt zijn state.
-6. Het React element dat onder de conainer hangt wordt geupdate.
+6. Het React element dat onder de container hangt wordt geupdate.
+
+### `Container` object
+De Flux `Container` object kunnen worden gedefinieerd als
+`
+class LoginContainer extends Component {
+    static getStores() { 
+        return [UserStore]; 
+    } 
+    static calculateState(prevState) { 
+        return {
+            isLoggedIn: UserStore.user.isLoggedIn
+        }; 
+    }
+    render() {
+        return (
+            <LoginPage isLoggedIn={this.state.isLoggedIn} />
+        );
+    }
+}
+`
+
+# Immutables
+Voor React is het gunstig om [Immutable-js](https://facebook.github.io/immutable-js/) objecten te gebruiken. Deze zorgen ervoor dat je React component als `PureComponent` kunt definiëren, wat weer beter is voor performance. Bij voorkeur gebruiken we Immutables in de `Stores`. 
+
