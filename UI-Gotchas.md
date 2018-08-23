@@ -1,5 +1,5 @@
 ### Navigatie
-De navigatie in de applicatie gaat via React Router. Hierbij moeten pagina's als losse React elementen worden gedefinieerd. Deze kunnen verzameld worden in de 'routes' folder in de 'frontend' folder. De routing gebeurt in de `App` class. Voor elke pagina is een losse `Route` gedeclareerd met daarbij het bijbehorende React component. De overkoepelende `BrowserRouter` reageert automatisch op de URL en geeft de juiste pagina weer. Om de pagina een menu item te geven moet deze worden toegevoegd in de `Navigation` class. 
+De navigatie in de applicatie gaat via React Router. Hierbij moeten pagina's als losse React elementen worden gedefinieerd. Deze kunnen verzameld worden in de 'frontend/src/routes' folder. De routing gebeurt in de `App` class. Voor elke pagina is een losse `Route` gedeclareerd met daarbij het bijbehorende React component. De overkoepelende `BrowserRouter` reageert automatisch op de URL en geeft de juiste pagina weer. Om de pagina een menu item te geven moet deze worden toegevoegd in de `Navigation` class. 
 
 Belangrijk is dat er per route in de frontend ook een backend route wordt gemaakt in 'routes/web.php', die verwijst naar de reguliere pagina met de React JS bundle (op dit moment `view('index')`).
 
