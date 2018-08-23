@@ -1,0 +1,2 @@
+### Alias routes
+In de frontend moet je vaak componenten en andere dingen importen. In plaats van het moeten bijhouden waar je in het bestandssysteem zit, kun je de aliassen gebruiken die in `webpack.config.common.js` zijn gedefinieerd onder de `resolve` key. Op dit moment zijn ze allemaal geprefixt met '@' zodat je kunt zien dat dit geen echte bestandspaden zijn.
