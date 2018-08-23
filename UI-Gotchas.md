@@ -1,7 +1,7 @@
 ### Navigatie
 De navigatie in de applicatie gaat via React Router. Hierbij moeten pagina's als losse React elementen worden gedefinieerd. Deze kunnen verzameld worden in de 'frontend/src/routes' folder. De routing gebeurt in de `App` class. Voor elke pagina is een losse `Route` gedeclareerd met daarbij het bijbehorende React component. De overkoepelende `BrowserRouter` reageert automatisch op de URL en geeft de juiste pagina weer. Om de pagina een menu item te geven moet deze worden toegevoegd in de `Navigation` class. 
 
-Belangrijk is dat er per route in de frontend ook een backend route wordt gemaakt in 'routes/web.php', die verwijst naar de reguliere pagina met de React JS bundle (op dit moment `view('index')`).
+Belangrijk is dat er per route in de frontend ook een backend route wordt gemaakt in 'routes/web.php' die verwijst naar de reguliere pagina met de React JS bundle (op dit moment `view('index')`).
 
 ### Alias routes
 In de frontend moet je vaak componenten en andere dingen importen. In plaats van het moeten bijhouden waar je in het bestandssysteem zit, kun je de aliassen gebruiken die in `webpack.config.common.js` zijn gedefinieerd onder de `resolve` key. Op dit moment zijn ze allemaal geprefixt met '@' zodat je kunt zien dat dit geen echte bestandspaden zijn.
