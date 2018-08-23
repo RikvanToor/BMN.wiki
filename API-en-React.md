@@ -40,7 +40,7 @@ Container.createFunctional(
     }
 );
 ```
-waarbij geen losse class expliciet gemaakt hoeft te worden
+waarbij geen losse class expliciet gemaakt hoeft te worden, maar in plaats daarvan pure functions gegeven moeten worden.
 
 # Immutables
 Voor React is het gunstig om [Immutable-js](https://facebook.github.io/immutable-js/) objecten te gebruiken. Deze zorgen ervoor dat je React component als `PureComponent` kunt definiëren, wat weer beter is voor performance. Bij voorkeur gebruiken we Immutables in de `Stores`. 
