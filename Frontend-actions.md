@@ -1,4 +1,4 @@
-Actions zijn de manier om te communiceren met `Stores` vanuit de UI. Actions definieer je in principe in een `<Naam>Actions.js` bestand in de `frontend/src/actions` directory. Hierin plaats je meestal de volgende onderdelen:
+Actions zijn de manier om te communiceren met `Stores` en/of de API vanuit de UI. Actions definieer je in principe in een `<Naam>Actions.js` bestand in de `frontend/src/actions` directory. Hierin plaats je meestal de volgende onderdelen:
 
 ```js
 export const <Naam>Actions = {
