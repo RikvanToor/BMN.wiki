@@ -20,7 +20,7 @@ Het actions bestand voor dit voorbeeld ziet er als volgt uit. Zeg dat we `getSug
 ```js
 import * as ApiActions from '@Actions/ApiActions.js';
 export const SuggestionsActions = {
-  GET_SUGGESTIONS: 'GET_SUGGESTIONS'
+  GET_SUGGESTIONS: 'GET_SUGGESTIONS' // Deze gebruiken we later in een Store.
 };
 
 //Het is wat overzichtelijker om ook de endpoints los te houden voor eventueel hergebruik
@@ -29,12 +29,14 @@ const Endpoints = {
 };
 
 export function getSuggestions(){
+//Wrap de actie in de functie readAuth
 return ApiActions.readAuth({
-    action: SuggestionsActions.GET_SUGGESTIONS
-  }, Endpoints.getSuggestions
+    action: SuggestionsActions.GET_SUGGESTIONS,
+    //Hier eventueel meer parameters, als nodig voor de API call
+  }, Endpoints.getSuggestions //Endpoint waar we het naartoe sturen
 );
 }
 ```
-Eventuele parameter die worden verwacht door de API call kunnen rechtstreeks in de action worden opgeslagen, deze worden ook (in gepaste vorm) meegestuurd. 
+Eventuele parameters die worden verwacht worden door de API call kunnen rechtstreeks in de action worden opgeslagen, deze worden ook (in gepaste vorm) meegestuurd. 
 
 
