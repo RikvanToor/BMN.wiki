@@ -17,16 +17,24 @@ We hebben in `frontend/src/actions/ApiActions.js` een aantal helper functions di
 Als voorbeeld nemen we de helper function `readAuth(action, endpoint)`. Deze accepteert als argumenten de originele actie en een endpoint voor de API. Alle endpoints worden verwacht relatief ten opzichte van `https://<bmn-website>/api/`. Deze actie wordt gestuurd als een read API call (`GET` methode) naar het gegeven endpoint, en stuurt daarbij authenticatie data mee. Nadat de call succesvol was, wordt de action gestuurd naar de `Store`s, met een speciaal veld `responseData` waarin de reponse van de API call is opgeslagen.
 
 Het actions bestand voor dit voorbeeld ziet er als volgt uit. Zeg dat we `getSuggestions` aan het maken zijn:
-```
+```js
 import * as ApiActions from '@Actions/ApiActions.js';
 export const SuggestionsActions = {
   GET_SUGGESTIONS: 'GET_SUGGESTIONS'
 };
 
+//Het is wat overzichtelijker om ook de endpoints los te houden voor eventueel hergebruik
+const Endpoints = {
+  getSuggestions: 'songs/suggestions'
+};
+
 export function getSuggestions(){
-return ApiActions.readAuth(
-)
+return ApiActions.readAuth({
+    action: SuggestionsActions.GET_SUGGESTIONS
+  }, Endpoints.getSuggestions
+);
 }
 ```
+Eventuele parameter die worden verwacht door de API call kunnen rechtstreeks in de action worden opgeslagen, deze worden ook (in gepaste vorm) meegestuurd. 
 
 
