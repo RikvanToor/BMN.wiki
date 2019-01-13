@@ -39,9 +39,8 @@ gewerkt. Er zijn hier een aantal rollen.
   `routes/web.php` wijst naar `view(index)`. Er staan al een hoop voorbeelden 
   hiervan in het bestand, dus dat moet voor zich spreken. Als je dit niet doet 
   kun je niet refreshen.
-* De routes in `wrapper.jsx` verwijzen allemaal naar een component. Dit zijn 
-  over het algemeen Container componenten, die je kunt vinden in 
-  `frontend/src/containerclasses`.
+* De routes in `wrapper.jsx` verwijzen allemaal naar een component. Deze componenten kunnen een `Container` zijn, of een functioneel component, aangemaakt met `Container.createFunctional()`. De `Container` componenten bevinden zich in
+`frontend/src/containerclasses`. Als er gebruik gemaakt wordt van `Container.createFunctional()`, dan zul je deze vinden in de route waarop die wordt toegepast, in `frontend/src/routes`. 
 * Containers zijn te vergelijken met Controllers op de backend. Ze zijn een 
   soort communicatielijn tussen de gewone Components en de Stores.
 * Stores zijn te vinden in `frontend/src/stores`. Stores regelen de 
